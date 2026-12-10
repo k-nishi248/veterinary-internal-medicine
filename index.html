@@ -73,16 +73,17 @@ const menu=document.querySelector('.menu'),nav=document.querySelector('.nav');me
 const art=document.querySelector(".hero-art"),first=art?.querySelector("img");
 const sources=[...document.querySelectorAll(".research-card .visual img")];
 if(!art||!first||!sources.length)return;
+const culture=document.createElement("img");culture.setAttribute("src","assets/cell-culture-photo.svg");culture.dataset.photoType="research";sources.push(culture);
 const slides=[first,...sources.map(src=>{const im=new Image();im.src=src.getAttribute("src");im.alt="";im.decoding="async";im.setAttribute("aria-hidden","true");art.insertBefore(im,art.querySelector(".art-tag"));return im;})];
-slides.forEach((im,i)=>{im.classList.add("hero-slide");im.style.objectPosition=i===0?"70% center":"center center";if(i===0){im.classList.add("is-active");im.setAttribute("aria-hidden","true");}});
+slides.forEach((im,i)=>{im.classList.add("hero-slide");im.style.objectPosition=i===0?"70% center":i===slides.length-1?"center 38%":"center center";if(i===0){im.classList.add("is-active");im.setAttribute("aria-hidden","true");}});
 art.classList.add("hero-slideshow");
 const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
 let current=0,playing=!reduce.matches,timer=null,hovered=false;
 const controls=document.createElement("div");controls.className="hero-controls";controls.setAttribute("role","group");controls.setAttribute("aria-label","背景画像の切り替え / Background images");
-const names=["麻布大学 / Azabu University","血液 / Hematology","消化器 / Gastroenterology","腎泌尿器 / Nephrology and urology","内分泌・腫瘍 / Endocrinology and oncology"];
+const names=["麻布大学 / Azabu University","血液 / Hematology","消化器 / Gastroenterology","腎泌尿器 / Nephrology and urology","内分泌・腫瘍 / Endocrinology and oncology","細胞培養・基礎研究 / Cell culture and basic research"];
 const dots=slides.map((_,i)=>{const b=document.createElement("button");b.type="button";b.className="hero-dot";b.setAttribute("aria-label",names[i]||String(i+1));b.setAttribute("aria-pressed",String(i===0));b.addEventListener("click",()=>{show(i);schedule();});controls.append(b);return b;});
 const play=document.createElement("button");play.type="button";play.className="hero-play";controls.append(play);art.append(controls);
-function show(i){if(i===current)return;if(!slides[i].complete||!slides[i].naturalWidth)return;slides[current].classList.remove("is-active");slides[i].classList.add("is-active");current=i;const tag=art.querySelector(".art-tag");if(tag){const actual=i>0&&sources[i-1].dataset.photoType==="clinical";tag.dataset.ja=i===0?"麻布大学 獣医臨床センター":actual?"診療風景":"AI生成によるコンセプト画像";tag.dataset.en=i===0?"Azabu University Veterinary Clinical Center":actual?"Clinical practice":"AI-generated concept image";tag.textContent=document.documentElement.lang==="en"?tag.dataset.en:tag.dataset.ja;}dots.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));}
+function show(i){if(i===current)return;if(!slides[i].complete||!slides[i].naturalWidth)return;slides[current].classList.remove("is-active");slides[i].classList.add("is-active");current=i;const tag=art.querySelector(".art-tag");if(tag){const type=i>0?sources[i-1].dataset.photoType:"campus";tag.dataset.ja=i===0?"麻布大学 獣医臨床センター":type==="clinical"?"診療風景":type==="research"?"細胞培養・基礎研究":"AI生成によるコンセプト画像";tag.dataset.en=i===0?"Azabu University Veterinary Clinical Center":type==="clinical"?"Clinical practice":type==="research"?"Cell culture & basic research":"AI-generated concept image";tag.textContent=document.documentElement.lang==="en"?tag.dataset.en:tag.dataset.ja;}dots.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));}
 function updatePlay(){play.textContent=playing?"Ⅱ":"▶";play.setAttribute("aria-label",playing?"自動切り替えを停止 / Pause slideshow":"自動切り替えを再開 / Play slideshow");play.title=playing?"Pause / 停止":"Play / 再開";}
 function schedule(){clearTimeout(timer);if(!playing||document.hidden||hovered)return;timer=setTimeout(()=>{show((current+1)%slides.length);schedule();},6000);}
 play.addEventListener("click",()=>{playing=!playing;updatePlay();schedule();});
