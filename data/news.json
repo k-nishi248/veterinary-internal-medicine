@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-08",
+    "title": "犬の皮下脂肪組織から巨核球様細胞を作製：AdipoSeedsとの共同研究成果",
+    "title_en": "Generation of megakaryocyte-like cells from canine adipose tissue: collaborative research with AdipoSeeds",
+    "url": "https://www.adiposeeds.co.jp/news/jp/330/",
+    "category": "Research achievement",
+    "source": "AdipoSeeds",
+    "source_en": "AdipoSeeds"
+  },
+  {
     "date": "2026-11-26",
     "title": "松井美咲さんが日本学術振興会特別研究員（DC1）に採用内定",
     "title_en": "Misaki Matsui selected for JSPS DC1 research fellowship",
@@ -33,5 +42,52 @@
     "title_en": "Case discussion award at the 22nd Japanese Veterinary Internal Medicine Academy meeting",
     "url": "https://www.azabu-u.ac.jp/topics/2026/0311_48182.html",
     "category": "Award"
+  },
+  {
+    "date": "2026-03-09",
+    "title": "犬と猫も腸活？ 腸内環境と健康の関係 後編（五十嵐寛高）",
+    "title_en": "Gut health in dogs and cats: the relationship between the gut environment and health, Part 2 (Hirotaka Igarashi)",
+    "url": "https://midori-ikimono.com/2026/03/09/inuneko_chokatsu_2/",
+    "category": "Media / Outreach",
+    "source": "いきもののわ",
+    "source_en": "Ikimono no Wa"
+  },
+  {
+    "date": "2026-02-16",
+    "title": "犬と猫も腸活？ 腸内環境と健康の関係 前編（五十嵐寛高）",
+    "title_en": "Gut health in dogs and cats: the relationship between the gut environment and health, Part 1 (Hirotaka Igarashi)",
+    "url": "https://midori-ikimono.com/2026/02/16/inuneko_chokatsu/",
+    "category": "Media / Outreach",
+    "source": "いきもののわ",
+    "source_en": "Ikimono no Wa"
+  },
+  {
+    "date": "2025-08-27",
+    "title": "AdipoSeedsと犬の血小板減少性疾患の治療に向けた共同研究を開始",
+    "title_en": "Joint research with AdipoSeeds toward treatments for canine thrombocytopenic disorders",
+    "url": "https://www.adiposeeds.co.jp/news/jp/296/",
+    "category": "Research collaboration",
+    "source": "AdipoSeeds",
+    "source_en": "AdipoSeeds"
+  },
+  {
+    "date": "2024-07-02",
+    "title": "ステロイドの副作用に苦しむ犬猫のための新規治療法開発：クラウドファンディング目標達成のご報告",
+    "title_en": "Crowdfunding goal achieved for research into new treatments for dogs and cats affected by steroid side effects",
+    "url": "https://www.azabu-u.ac.jp/topics/2024/0702_44052.html",
+    "category": "Research funding",
+    "source": "麻布大学公式NEWS",
+    "source_en": "Azabu University official news"
+  },
+  {
+    "date": "2024-06-22",
+    "title": "ステロイドの副作用で苦しむ犬猫を救う新たな治療法開発へ：クラウドファンディング（募集終了）",
+    "title_en": "Crowdfunding project for new treatments for dogs and cats affected by steroid side effects (campaign closed)",
+    "url": "https://camp-fire.jp/projects/745505/view",
+    "category": "Crowdfunding",
+    "source": "CAMPFIRE",
+    "source_en": "CAMPFIRE",
+    "date_label": "募集終了日",
+    "date_label_en": "Campaign end date"
   }
 ]
